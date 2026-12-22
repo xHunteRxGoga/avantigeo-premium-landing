@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101617">
+  <meta name="description" content="AvantiGeo — бурение скважин на воду в Москве и Московской области. Без предоплаты, договор, гарантия до 10 лет. Телефон +7 (929) 129-45-65.">
+  <title>AvantiGeo — бурение скважин на воду</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-poster.jpg">
+  <style>
+    :root{
+      --paper:#f3efe8;--white:#faf7f2;--ink:#161c1d;--muted:#6d746f;--line:#ddd6cb;
+      --dark:#101617;--dark-2:#182022;--gold:#b8956a;--gold-2:#d4bc96;--gold-deep:#8d7048;
+      --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",Arial,sans-serif;
+      --max:1240px;--header:84px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body.menu-open{overflow:hidden}
+    body.menu-open .header{background:var(--paper);color:var(--ink)}
+    img,video{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    ::selection{background:var(--gold);color:#fff}
+    .container{width:min(var(--max),calc(100% - 72px));margin-inline:auto}
+    .progress{position:fixed;inset:0 auto auto 0;height:2px;width:0;background:var(--gold);z-index:80}
+
+    .header{position:fixed;z-index:60;top:0;left:0;width:100%;color:#fff;transition:background .35s,color .35s,border-color .35s,backdrop-filter .35s}
+    .header.scrolled{background:rgba(243,239,232,.92);color:var(--ink);backdrop-filter:blur(18px);border-bottom:1px solid rgba(22,28,29,.08)}
+    .nav{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand-mark{width:36px;height:36px}
+    .brand-name{font-size:18px;font-weight:800;letter-spacing:-.06em;line-height:1}
+    .brand-name span{color:var(--gold)}
+    .brand-caption{display:block;margin-top:5px;font-size:8px;letter-spacing:.24em;font-weight:700;opacity:.62}
+    .nav-links{display:flex;align-items:center;gap:28px;margin-left:auto}
+    .nav-links a{font-size:12px;font-weight:700;opacity:.78;transition:opacity .2s,color .2s}
+    .nav-links a:hover{opacity:1;color:var(--gold)}
+    .nav-side{display:flex;align-items:center;gap:18px}
+    .phone{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+    .header-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.35);font-size:11px;font-weight:800;letter-spacing:.06em;transition:background .25s,border-color .25s,color .25s}
+    .header.scrolled .header-cta{border-color:var(--line);color:var(--ink)}
+    .header-cta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid currentColor;background:transparent;color:inherit;font-size:18px}
+
+    .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#101617}
+    .hero-media,.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-media img{z-index:0}
+    .hero-media video{z-index:1}
+    .hero:before{content:"";position:absolute;inset:0;z-index:2;background:
+      linear-gradient(90deg,rgba(8,12,13,.78) 0%,rgba(8,12,13,.42) 42%,rgba(8,12,13,.18) 100%),
+      linear-gradient(0deg,rgba(8,12,13,.78) 0%,rgba(8,12,13,.18) 42%,rgba(8,12,13,.28) 100%)}
+    .hero-inner{position:relative;z-index:3;width:min(var(--max),calc(100% - 72px));margin:0 auto;padding:140px 0 148px}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold-2);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+    .hero h1{margin:22px 0 0;max-width:820px;font-family:var(--serif);font-size:clamp(58px,8.4vw,118px);font-weight:500;line-height:.9;letter-spacing:-.04em}
+    .hero h1 em{font-style:italic;color:var(--gold-2)}
+    .hero-lead{max-width:520px;margin:24px 0 0;color:rgba(255,255,255,.78);font-size:16px;line-height:1.75}
+    .hero-price{margin-top:18px;color:var(--gold-2);font-size:14px;font-weight:700;letter-spacing:.04em}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:0 22px;background:var(--gold);border:1px solid var(--gold);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;transition:transform .25s,background .25s,border-color .25s}
+    .btn:hover{background:var(--gold-deep);border-color:var(--gold-deep);transform:translateY(-2px)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 4px;color:#fff;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.4)}
+    .btn-ghost:hover{color:var(--gold-2);border-color:var(--gold-2)}
+    .hero-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(10,14,15,.42);backdrop-filter:blur(14px)}
+    .hero-stats{display:grid;grid-template-columns:repeat(4,1fr)}
+    .hero-stat{padding:22px 24px;border-right:1px solid rgba(255,255,255,.12)}
+    .hero-stat:last-child{border:0}
+    .hero-stat strong{display:block;font-family:var(--serif);font-size:32px;font-weight:500;letter-spacing:-.03em;color:var(--gold-2)}
+    .hero-stat span{display:block;margin-top:4px;color:rgba(255,255,255,.62);font-size:11px;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
+    .marquee{overflow:hidden;background:var(--dark);color:rgba(255,255,255,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+    .marquee-track{display:flex;gap:42px;width:max-content;padding:16px 0;animation:marquee 32s linear infinite}
+    .marquee span{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+    .marquee span:after{content:"·";margin-left:42px;color:var(--gold)}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    .section{padding:120px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:52px}
+    .section-head h2,.split h2,.contact h2{margin:14px 0 0;font-family:var(--serif);font-size:clamp(42px,5.4vw,72px);font-weight:500;line-height:.96;letter-spacing:-.035em}
+    .section-head p,.lead{max-width:360px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+    .gold{color:var(--gold-deep)}
+
+    .about{background:var(--white)}
+    .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:72px;align-items:center}
+    .about-copy h3{margin:0 0 20px;font-family:var(--serif);font-size:clamp(32px,3.4vw,46px);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+    .about-copy p{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.85}
+    .about-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+    .about-meta strong{display:block;font-family:var(--serif);font-size:36px;font-weight:500;color:var(--gold-deep)}
+    .about-meta span{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}
+    .about-photo{position:relative;min-height:560px;overflow:hidden;background:#d9d3c8}
+    .about-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.2s ease}
+    .about-photo:hover img{transform:scale(1.04)}
+    .photo-tag{position:absolute;left:18px;bottom:18px;padding:8px 10px;background:rgba(16,22,23,.72);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+
+    .services{background:var(--paper)}
+    .service-list{border-top:1px solid var(--line)}
+    .service{display:grid;grid-template-columns:72px 1.1fr 1fr auto auto;align-items:center;gap:22px;min-height:118px;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+    .service:hover{background:rgba(255,255,255,.55);padding-inline:18px}
+    .service-no,.price{color:var(--gold-deep);font-size:12px;font-weight:800;letter-spacing:.08em}
+    .service h3{margin:0;font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.03em}
+    .service p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+    .service-arrow{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;transition:transform .25s,border-color .25s,color .25s}
+    .service:hover .service-arrow{transform:translate(3px,-3px);border-color:var(--gold);color:var(--gold-deep)}
+
+    .setup{background:var(--white)}
+    .setup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .setup-card{display:flex;flex-direction:column;min-height:420px;background:var(--paper);overflow:hidden}
+    .setup-card img{width:100%;height:210px;object-fit:cover}
+    .setup-body{display:flex;flex-direction:column;flex:1;padding:26px 24px 28px}
+    .setup-body h3{margin:10px 0 10px;font-family:var(--serif);font-size:34px;font-weight:500}
+    .setup-body p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+    .setup-body ul{margin:16px 0 0;padding:0;list-style:none;color:var(--ink);font-size:13px;line-height:1.8}
+    .setup-body .price{margin-top:auto;padding-top:18px}
+
+    .fleet{background:var(--dark);color:#fff}
+    .fleet .section-head p,.fleet .lead{color:rgba(255,255,255,.62)}
+    .fleet .eyebrow{color:var(--gold-2)}
+    .fleet-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    .fleet-card{background:var(--dark-2);overflow:hidden}
+    .fleet-card img{width:100%;height:320px;object-fit:cover}
+    .fleet-info{padding:28px 28px 32px}
+    .fleet-info h3{margin:10px 0 16px;font-family:var(--serif);font-size:36px;font-weight:500}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+    .specs div{padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+    .specs span{display:block;color:rgba(255,255,255,.48);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+    .specs strong{display:block;margin-top:4px;font-size:15px;font-weight:700}
+
+    .pipes{background:var(--white)}
+    .pipes-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .pipes-photo{min-height:480px;overflow:hidden}
+    .pipes-photo img{width:100%;height:100%;object-fit:cover}
+    .pipe-list{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+    .pipe-list div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+
+    .projects{background:var(--paper)}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{background:var(--white);min-height:220px;padding:26px 24px;display:flex;flex-direction:column;border:1px solid transparent;transition:border-color .25s,transform .25s}
+    .project:hover{border-color:var(--gold);transform:translateY(-3px)}
+    .project span{color:var(--gold-deep);font-size:11px;font-weight:800;letter-spacing:.12em}
+    .project h3{margin:18px 0 10px;font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+    .project p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+    .project strong{margin-top:auto;padding-top:18px;font-family:var(--serif);font-size:28px;font-weight:500}
+
+    .process{background:var(--white)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+    .step{padding:28px 24px 8px 0}
+    .step-no{color:var(--gold-deep);font-size:12px;font-weight:800;letter-spacing:.12em}
+    .step h3{margin:18px 0 10px;font-family:var(--serif);font-size:28px;font-weight:500}
+    .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+
+    .terms{background:var(--paper)}
+    .terms-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
+    .term{display:flex;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+    .term:first-child{border-top:1px solid var(--line)}
+    .term strong{font-size:16px}
+    .term span{max-width:340px;color:var(--muted);font-size:14px;line-height:1.7;text-align:right}
+
+    .faq{background:var(--white)}
+    .faq-list{max-width:920px;border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-question{width:100%;padding:24px 0;background:transparent;border:0;display:flex;justify-content:space-between;gap:20px;text-align:left;color:var(--ink);font-size:18px;font-weight:700}
+    .faq-question i{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-style:normal;color:var(--gold-deep);transition:transform .25s,background .25s,color .25s}
+    .faq-item.active .faq-question i{transform:rotate(45deg);background:var(--gold);border-color:var(--gold);color:#fff}
+    .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+    .faq-answer>div{overflow:hidden}
+    .faq-answer p{margin:0;padding:0 40px 22px 0;color:var(--muted);font-size:15px;line-height:1.8}
+    .faq-item.active .faq-answer{grid-template-rows:1fr}
+
+    .contact{padding:110px 0;background:var(--dark);color:#fff}
+    .contact-grid{display:grid;grid-template-columns:1fr .86fr;gap:72px}
+    .contact .lead{color:rgba(255,255,255,.64);max-width:420px}
+    .contact-list{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:32px}
+    .contact-list a{font-size:22px;font-weight:700;letter-spacing:-.03em}
+    .contact-list a.mail{font-size:16px;font-weight:600}
+    .contact-list span{color:rgba(255,255,255,.55);font-size:14px;line-height:1.6}
+    .form{padding:34px;background:var(--paper);color:var(--ink)}
+    .form h3{margin:0;font-family:var(--serif);font-size:34px;font-weight:500}
+    .form>p{margin:8px 0 24px;color:var(--muted);font-size:14px;line-height:1.6}
+    .field{display:block;margin:0 0 14px}
+    .field span{display:block;margin-bottom:8px;color:#717873;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+    .field input,.field select{width:100%;height:50px;padding:0 14px;border:1px solid #d9d2c6;background:transparent;color:var(--ink);outline:none}
+    .field input:focus,.field select:focus{border-color:var(--gold)}
+    .form .btn{width:100%;margin-top:6px}
+    .consent{display:flex;align-items:flex-start;gap:10px;margin-top:14px;color:var(--muted);font-size:12px;line-height:1.55}
+    .consent input{margin-top:2px;accent-color:var(--gold)}
+    .form-message{display:none;margin-top:14px;color:#5d655f;font-size:13px;line-height:1.6}
+
+    footer{background:#0c1112;color:#fff;padding:36px 0 28px}
+    .footer-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:20px}
+    .footer-links a{font-size:13px;color:rgba(255,255,255,.62)}
+    .footer-links a:hover{color:var(--gold-2)}
+    .footer-bottom{display:flex;justify-content:space-between;gap:18px;padding-top:18px;color:rgba(255,255,255,.42);font-size:12px;line-height:1.6}
+
+    .dock{display:none}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.is-visible{opacity:1;transform:none}
+    .delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+      .hero-media video{display:none}
+      .marquee-track{animation:none}
+    }
+
+    @media(max-width:1040px){
+      .container,.hero-inner{width:calc(100% - 48px)}
+      .nav-links{gap:16px}
+      .header-cta{display:none}
+      .about-grid,.pipes-grid,.terms-grid,.contact-grid,.fleet-grid{grid-template-columns:1fr;gap:36px}
+      .setup-grid,.project-grid{grid-template-columns:1fr 1fr}
+      .service{grid-template-columns:56px 1fr auto}
+      .service p,.service .price{grid-column:2}
+      .service-arrow{grid-column:3;grid-row:1 / span 3}
+    }
+    @media(max-width:760px){
+      :root{--header:72px}
+      .container,.hero-inner{width:calc(100% - 36px)}
+      .menu-toggle{display:block}
+      .nav-side .phone,.nav-side .header-cta{display:none}
+      .nav-links{position:fixed;inset:var(--header) 0 auto 0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 18px;background:var(--paper);color:var(--ink);transform:translateY(-120%);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s}
+      .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+      .nav-links a{padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;opacity:1}
+      .hero{padding-bottom:92px}
+      .hero-inner{padding:108px 0 188px}
+      .hero h1{font-size:clamp(48px,13vw,68px)}
+      .hero-lead{font-size:15px}
+      .hero-bar{bottom:92px}
+      .hero-stats{grid-template-columns:1fr 1fr}
+      .hero-stat{padding:14px 12px}
+      .hero-stat:nth-child(2){border-right:0}
+      .hero-stat strong{font-size:24px}
+      .hero-stat span{letter-spacing:.04em}
+      .section{padding:78px 0}
+      .section-head{display:block;margin-bottom:32px}
+      .section-head p{margin-top:16px;max-width:none}
+      .about-photo,.pipes-photo{min-height:340px}
+      .setup-grid,.project-grid,.steps,.pipe-list,.about-meta{grid-template-columns:1fr}
+      .service{grid-template-columns:42px 1fr 36px;gap:12px;min-height:0;padding:18px 0}
+      .service h3{font-size:26px}
+      .term{display:block}
+      .term span{display:block;margin-top:8px;text-align:left;max-width:none}
+      .contact{padding:78px 0 110px}
+      .form{padding:24px 18px}
+      .footer-top,.footer-bottom{display:block}
+      .footer-links,.footer-bottom span{margin-top:16px}
+      .dock{position:fixed;z-index:70;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(16,22,23,.92);backdrop-filter:blur(12px)}
+      .dock a{min-height:50px;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.04em}
+      .dock .call{background:var(--dark);color:#fff}
+      .dock .wa{background:var(--gold);color:#fff}
+      body{padding-bottom:92px}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="AvantiGeo — на главную">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 35 21.8 5 40 35H31.7L21.8 18.2 12 35H4Z" stroke="#b8956a" stroke-width="2.3"/><path d="m16 35 5.8-9.7 5.9 9.7" stroke="#b8956a" stroke-width="2.3"/></svg>
+        <span><span class="brand-name">Avanti<span>Geo</span></span><small class="brand-caption">БУРЕНИЕ СКВАЖИН</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#about">О компании</a>
+        <a href="#services">Услуги</a>
+        <a href="#setup">Обустройство</a>
+        <a href="#fleet">Техника</a>
+        <a href="#projects">Объекты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-side">
+        <a class="phone" href="tel:+79291294565">+7 (929) 129-45-65</a>
+        <a class="header-cta" href="#contacts">Оставить заявку</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-poster.jpg" alt="">
+        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
+          <source src="assets/hero.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-inner">
+        <div class="eyebrow">Москва и Московская область</div>
+        <h1>Бурение скважин<br><em>на воду.</em></h1>
+        <p class="hero-lead">Собственная техника, договор и работа без предоплаты. Подбираем глубину, конструкцию и обустройство под участок, а не под шаблон.</p>
+        <div class="hero-price">Бурение от 2 300 ₽/м</div>
+        <div class="hero-actions">
+          <a class="btn" href="tel:+79291294565">Позвонить</a>
+          <a class="btn-ghost" href="#contacts">Рассчитать стоимость</a>
+        </div>
+      </div>
+      <div class="hero-bar">
+        <div class="container hero-stats">
+          <div class="hero-stat"><strong>14+</strong><span>лет в бурении скважин</span></div>
+          <div class="hero-stat"><strong>до 10 лет</strong><span>гарантия на скважину</span></div>
+          <div class="hero-stat"><strong>от 2 дней</strong><span>бурение под ключ</span></div>
+          <div class="hero-stat"><strong>0 ₽</strong><span>предоплата за работы</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Без предоплаты</span><span>Официальный договор</span><span>нПВХ труба</span><span>Бесплатный выезд инженера</span><span>Свой автопарк</span><span>Гарантия до 10 лет</span>
+        <span>Без предоплаты</span><span>Официальный договор</span><span>нПВХ труба</span><span>Бесплатный выезд инженера</span><span>Свой автопарк</span><span>Гарантия до 10 лет</span>
+      </div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <div class="eyebrow gold">О компании</div>
+          <h3>Один подрядчик на весь путь к своей воде.</h3>
+          <p>AvantiGeo бурит скважины в Москве и Московской области для домов, дач и участков под строительство. Инженер выезжает на объект, оценивает подъезд и геологию, заранее объясняет стоимость.</p>
+          <p>В работе — собственный автопарк, штатные бригады и кадастр по районам Подмосковья. Кроме бурения делаем обустройство, водоочистку и монтаж септика.</p>
+          <div class="about-meta">
+            <div><strong>6 000+</strong><span>скважин в кадастре компании по Подмосковью</span></div>
+            <div><strong>2 дня</strong><span>ориентир по выезду техники после согласования</span></div>
+          </div>
+        </div>
+        <div class="about-photo reveal delay-1">
+          <img src="assets/rigs.jpg" alt="Буровая техника AvantiGeo на объекте">
+          <span class="photo-tag">Собственная техника</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow gold">Услуги и цены</div>
+            <h2>Скважина.<br><span class="gold">И всё вокруг неё.</span></h2>
+          </div>
+          <p>Точная стоимость зависит от глубины, грунта и подъезда. Ниже — ориентиры с сайта компании.</p>
+        </div>
+        <div class="service-list">
+          <a class="service reveal" href="#contacts"><span class="service-no">01</span><h3>Бурение скважин</h3><p>Артезианские и песчаные скважины с учётом геологии участка.</p><span class="price">от 2 300 ₽/м</span><span class="service-arrow">↗</span></a>
+          <a class="service reveal" href="#contacts"><span class="service-no">02</span><h3>Артезианское бурение</h3><p>Глубокие скважины для стабильного водоснабжения дома.</p><span class="price">от 2 700 ₽/м</span><span class="service-arrow">↗</span></a>
+          <a class="service reveal" href="#contacts"><span class="service-no">03</span><h3>Малогабаритное бурение</h3><p>Для участков с узким проездом и ограниченным местом.</p><span class="price">от 2 500 ₽/м</span><span class="service-arrow">↗</span></a>
+          <a class="service reveal" href="#setup"><span class="service-no">04</span><h3>Обустройство скважины</h3><p>Летний вариант, адаптер или кессон — под режим проживания.</p><span class="price">от 45 000 ₽</span><span class="service-arrow">↗</span></a>
+          <a class="service reveal" href="#contacts"><span class="service-no">05</span><h3>Водоочистка и септик</h3><p>Фильтрация по анализу воды и автономная канализация участка.</p><span class="price">по запросу</span><span class="service-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section setup" id="setup">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow gold">Обустройство</div>
+            <h2>Три схемы<br><span class="gold">подачи воды.</span></h2>
+          </div>
+          <p>Выбор зависит от сезона проживания, места под оборудование и глубины скважины.</p>
+        </div>
+        <div class="setup-grid">
+          <article class="setup-card reveal">
+            <img src="assets/wellhead.jpg" alt="Оголовок скважины с автоматикой">
+            <div class="setup-body">
+              <div class="eyebrow gold">Сезонно</div>
+              <h3>Летний вариант</h3>
+              <p>Для дачи, стройки и ограниченного бюджета.</p>
+              <ul>
+                <li>Сезонное проживание</li>
+                <li>Дом на этапе строительства</li>
+                <li>Подача воды на участок</li>
+              </ul>
+              <div class="price">от 45 000 ₽</div>
+            </div>
+          </article>
+          <article class="setup-card reveal delay-1">
+            <img src="assets/adapter.jpg" alt="Скважинный адаптер">
+            <div class="setup-body">
+              <div class="eyebrow gold">Постоянно</div>
+              <h3>С адаптером</h3>
+              <p>Когда в доме есть место под гидробак и автоматику.</p>
+              <ul>
+                <li>Постоянное проживание</li>
+                <li>Скважина глубиной до 50 м</li>
+                <li>Компактная схема без кессона</li>
+              </ul>
+              <div class="price">от 95 000 ₽</div>
+            </div>
+          </article>
+          <article class="setup-card reveal delay-2">
+            <img src="assets/caisson.jpg" alt="Обустройство скважины через кессон">
+            <div class="setup-body">
+              <div class="eyebrow gold">Под ключ</div>
+              <h3>С кессоном</h3>
+              <p>Для домов без места под оборудование внутри.</p>
+              <ul>
+                <li>Постоянное проживание</li>
+                <li>Любая глубина скважины</li>
+                <li>Оборудование в кессоне</li>
+              </ul>
+              <div class="price">от 155 000 ₽</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fleet" id="fleet">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Техника</div>
+            <h2>Машина под<br>условия участка.</h2>
+          </div>
+          <p>Малогабаритная установка проходит туда, куда не заедет тяжёлая буровая. Для глубоких задач работает УРБ на базе ЗИЛ.</p>
+        </div>
+        <div class="fleet-grid">
+          <article class="fleet-card reveal">
+            <img src="assets/small-rig.jpg" alt="Малогабаритная буровая установка">
+            <div class="fleet-info">
+              <div class="eyebrow">МОЗБТ М4</div>
+              <h3>Малогабаритная установка</h3>
+              <div class="specs">
+                <div><span>Длина</span><strong>5,3 м</strong></div>
+                <div><span>Ширина</span><strong>1,6 м</strong></div>
+                <div><span>Мачта</span><strong>5,2 м</strong></div>
+                <div><span>Глубина</span><strong>до 150 м</strong></div>
+              </div>
+            </div>
+          </article>
+          <article class="fleet-card reveal delay-1">
+            <img src="assets/rigs.jpg" alt="Буровая установка на базе ЗИЛ">
+            <div class="fleet-info">
+              <div class="eyebrow">УРБ 2А2 · ЗИЛ</div>
+              <h3>Буровая на базе ЗИЛ</h3>
+              <div class="specs">
+                <div><span>Длина</span><strong>7,8 м</strong></div>
+                <div><span>Ширина</span><strong>2,7 м</strong></div>
+                <div><span>Мачта</span><strong>8,5 м</strong></div>
+                <div><span>Глубина</span><strong>до 300 м</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pipes" id="pipes">
+      <div class="container pipes-grid">
+        <div class="pipes-photo reveal">
+          <img src="assets/pipes.jpg" alt="Обсадные трубы нПВХ">
+        </div>
+        <div class="reveal delay-1">
+          <div class="eyebrow gold">Материалы</div>
+          <h2>Только<br><span class="gold">нПВХ.</span></h2>
+          <p class="lead" style="margin-top:18px;max-width:460px">Пищевой пластик не ржавеет и не меняет вкус воды. Колонна дольше остаётся герметичной, чем металлическая труба.</p>
+          <div class="pipe-list">
+            <div>Прочные стенки</div>
+            <div>Стойкость к гидроударам</div>
+            <div>Работа при перепадах температур</div>
+            <div>Без коррозии</div>
+            <div>Экологичный состав</div>
+            <div>Срок службы до 100 лет</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow gold">Объекты</div>
+            <h2>Глубина —<br><span class="gold">по факту работ.</span></h2>
+          </div>
+          <p>Несколько объектов из портфолио. На соседних участках горизонт может отличаться, поэтому глубину считаем после оценки.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal"><span>Истринский район</span><h3>КП «Дольче Вита»</h3><p>Артезианская скважина, обустройство через кессон.</p><strong>100 м</strong></article>
+          <article class="project reveal delay-1"><span>Одинцовский район</span><h3>СНТ «Глория-2»</h3><p>Песчаная скважина, монтаж оборудования через адаптер.</p><strong>29 м</strong></article>
+          <article class="project reveal delay-2"><span>Истринский район</span><h3>Бужарово</h3><p>Бурение установкой ЗИЛ, обустройство через кессон.</p><strong>108 м</strong></article>
+          <article class="project reveal"><span>Красногорский район</span><h3>Усадьба Красногорское</h3><p>Глубокая скважина, загрузка насоса 100 м.</p><strong>125 м</strong></article>
+          <article class="project reveal delay-1"><span>Истринский район</span><h3>Ушаковские Дачи-2</h3><p>Бурение УРБ, обустройство через кессон.</p><strong>144 м</strong></article>
+          <article class="project reveal delay-2"><span>Домодедовский район</span><h3>ДНП Ясенево</h3><p>Кессон, врезка в колодец и подкоп под дорожку.</p><strong>54 м</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow gold">Как работаем</div>
+            <h2>От звонка<br><span class="gold">до воды.</span></h2>
+          </div>
+          <p>Сначала консультация и оценка участка, затем договор и работы без скрытых доплат.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span class="step-no">01</span><h3>Заявка</h3><p>Уточняем адрес, задачу дома и условия подъезда.</p></div>
+          <div class="step reveal delay-1"><span class="step-no">02</span><h3>Оценка</h3><p>Инженер смотрит участок и предлагает глубину, технику и схему обустройства.</p></div>
+          <div class="step reveal delay-2"><span class="step-no">03</span><h3>Договор</h3><p>Фиксируем объём, стоимость и сроки. Работы идут без предоплаты.</p></div>
+          <div class="step reveal delay-3"><span class="step-no">04</span><h3>Сдача</h3><p>Бурим, прокачиваем скважину и передаём источник по акту.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section terms" id="terms">
+      <div class="container terms-grid">
+        <div class="reveal">
+          <div class="eyebrow gold">Условия</div>
+          <h2>Спокойно<br><span class="gold">и по договору.</span></h2>
+          <p class="lead" style="margin-top:18px">Цена объясняется до начала работ. Дополнительных объёмов сверх согласованного не добавляем.</p>
+        </div>
+        <div>
+          <div class="term reveal"><strong>Без предоплаты</strong><span>Оплата согласуется по этапам и закрепляется в договоре.</span></div>
+          <div class="term reveal"><strong>Официальный договор</strong><span>Объём работ и обязательства сторон фиксируются документально.</span></div>
+          <div class="term reveal"><strong>Гарантия до 10 лет</strong><span>На артезианскую скважину при нПВХ трубе и обустройстве силами AvantiGeo.</span></div>
+          <div class="term reveal"><strong>Бесплатный выезд инженера</strong><span>Консультация и оценка участка до начала бурения.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow gold">Вопросы</div>
+            <h2>До начала<br><span class="gold">работ.</span></h2>
+          </div>
+          <p>Коротко о стоимости, маленьком участке и полном комплексе.</p>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item"><button class="faq-question" type="button"><span>От чего зависит стоимость бурения?</span><i>+</i></button><div class="faq-answer"><div><p>От геологии, глубины, конструкции скважины, трубы, подъезда техники и состава обустройства. Точный расчёт делаем после обсуждения объекта.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>Можно ли бурить на небольшом или готовом участке?</span><i>+</i></button><div class="faq-answer"><div><p>Да. Инженер смотрит ширину проезда, высоту препятствий, место установки, дом, дорожки и септик. При ограниченном доступе используем малогабаритную установку.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>На что распространяется гарантия до 10 лет?</span><i>+</i></button><div class="faq-answer"><div><p>Для артезианской скважины гарантия до 10 лет действует при бурении с нПВХ трубой и обустройстве силами AvantiGeo. Условия записываются в договоре.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>Можно сразу заказать обустройство, фильтры и септик?</span><i>+</i></button><div class="faq-answer"><div><p>Да. После бурения можно сделать обустройство под ключ, подобрать очистку воды и смонтировать септик в рамках одного проекта.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Контакты</div>
+          <h2>Обсудим<br>ваш участок.</h2>
+          <p class="lead" style="margin-top:18px">Позвоните или оставьте заявку. Подскажем следующий шаг и сориентируем по стоимости.</p>
+          <div class="contact-list">
+            <a href="tel:+79291294565">+7 (929) 129-45-65</a>
+            <a class="mail" href="mailto:avantigeo2019@yandex.ru">avantigeo2019@yandex.ru</a>
+            <span>Пн–Вс с 8:00 до 21:00</span>
+            <span>Москва, Кронштадтский бульвар, 35Б</span>
+            <span>Московская область, г.о. Истра, село Лужки</span>
+          </div>
+        </div>
+        <form class="form reveal delay-1" id="leadForm">
+          <h3>Заявка на расчёт</h3>
+          <p>Откроется WhatsApp с готовым сообщением на номер +7 (929) 129-45-65.</p>
+          <label class="field"><span>Ваше имя</span><input name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+          <label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></label>
+          <label class="field"><span>Услуга</span>
+            <select name="service">
+              <option>Бурение скважины</option>
+              <option>Малогабаритное бурение</option>
+              <option>Обустройство скважины</option>
+              <option>Водоочистка</option>
+              <option>Монтаж септика</option>
+              <option>Комплекс под ключ</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Отправить в WhatsApp</button>
+          <label class="consent"><input type="checkbox" required><span>Согласен на обработку персональных данных и обратную связь.</span></label>
+          <div class="form-message" id="formMessage">Если WhatsApp не открылся, позвоните по номеру +7 (929) 129-45-65.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 35 21.8 5 40 35H31.7L21.8 18.2 12 35H4Z" stroke="#d4bc96" stroke-width="2.3"/><path d="m16 35 5.8-9.7 5.9 9.7" stroke="#d4bc96" stroke-width="2.3"/></svg>
+          <span><span class="brand-name">Avanti<span>Geo</span></span><small class="brand-caption">БУРЕНИЕ СКВАЖИН</small></span>
+        </a>
+        <div class="footer-links">
+          <a href="#about">О компании</a>
+          <a href="#services">Услуги</a>
+          <a href="#projects">Объекты</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <a class="phone" href="tel:+79291294565">+7 (929) 129-45-65</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© AvantiGeo · Бурение скважин в Москве и Московской области</span>
+        <span><a href="mailto:avantigeo2019@yandex.ru">avantigeo2019@yandex.ru</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="call" href="tel:+79291294565">Позвонить</a>
+    <a class="wa" href="https://wa.me/79291294565" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    const header = document.getElementById("header");
+    const progress = document.getElementById("progress");
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    const video = document.getElementById("heroVideo");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function updateScroll(){
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("scrolled", y > 24);
+      progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    }
+    window.addEventListener("scroll", updateScroll, {passive:true});
+    updateScroll();
+
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.textContent = open ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    if (video) {
+      if (reduceMotion) {
+        video.removeAttribute("autoplay");
+        video.pause();
+      } else {
+        const playVideo = () => video.play().catch(() => {});
+        playVideo();
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) playVideo();
+            else video.pause();
+          }, {threshold:0.15}).observe(video);
+        }
+      }
+    }
+
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.12});
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+    }
+
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const open = item.classList.contains("active");
+        document.querySelectorAll(".faq-item").forEach(row => row.classList.remove("active"));
+        if (!open) item.classList.add("active");
+      });
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const text = [
+        "Заявка с сайта AvantiGeo",
+        "Имя: " + data.get("name"),
+        "Телефон: " + data.get("phone"),
+        "Услуга: " + data.get("service")
+      ].join("\n");
+      document.getElementById("formMessage").style.display = "block";
+      window.open("https://wa.me/79291294565?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
