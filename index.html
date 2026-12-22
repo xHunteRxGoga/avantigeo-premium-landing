@@ -569,7 +569,7 @@
           <h3>Заявка на расчёт</h3>
           <p>Оставьте имя и телефон. Заявка придёт в Telegram и сохранится в списке заявок.</p>
           <label class="field hp" aria-hidden="true"><span>Компания</span><input name="company" tabindex="-1" autocomplete="off"></label>
-          <label class="field"><span>Ваше имя</span><input name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+          <label class="field"><span>Ваше имя</span><input name="name" placeholder="Как к вам обращаться" autocomplete="name" minlength="2" required></label>
           <label class="field"><span>Телефон</span>
             <div class="phone-box"><span>+7</span><input id="phoneInput" name="phone" type="tel" inputmode="numeric" placeholder="(999) 123-45-67" autocomplete="tel-national" required></div>
           </label>
@@ -727,7 +727,14 @@
       const message = document.getElementById("formMessage");
       const data = new FormData(form);
       const digits = localPhoneDigits(data.get("phone"));
+      const name = String(data.get("name") || "").trim();
       message.style.display = "block";
+
+      if (name.length < 2) {
+        message.textContent = "Укажите имя, минимум 2 буквы.";
+        form.name.focus();
+        return;
+      }
 
       if (!isRealPhone(digits)) {
         message.textContent = "Укажите настоящий номер, например +7 (929) 123-45-67. Номера вроде +7 (999) 999-99-99 не принимаются.";
@@ -736,7 +743,7 @@
       }
 
       const payload = {
-        name: data.get("name"),
+        name,
         phone: "+7" + digits,
         service: data.get("service"),
         company: data.get("company")
@@ -746,21 +753,29 @@
       message.textContent = "Отправляем заявку...";
 
       let sent = false;
-      try {
-        const response = await fetch("https://avantigeo-leads.avantigeo-leads.workers.dev", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
-        sent = response.ok && result.ok;
-      } catch (error) {
-        sent = false;
+      let failText = "Не удалось отправить заявку. Позвоните по номеру +7 (929) 129-45-65.";
+      for (let attempt = 0; attempt < 3 && !sent; attempt++) {
+        try {
+          const response = await fetch("https://avantigeo-leads.avantigeo-leads.workers.dev", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (response.ok && result.ok) {
+            sent = true;
+          } else if (result.error === "fields") {
+            failText = "Проверьте имя и телефон. Нужны имя от 2 букв и настоящий номер.";
+            break;
+          }
+        } catch (error) {
+          sent = false;
+        }
       }
 
       message.textContent = sent
         ? "Заявка отправлена. Мы перезвоним по номеру +7 " + formatLocalPhone(digits) + "."
-        : "Не удалось отправить заявку. Позвоните по номеру +7 (929) 129-45-65.";
+        : failText;
       button.disabled = false;
       if (sent) form.reset();
     });
