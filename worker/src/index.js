@@ -133,23 +133,30 @@ export default {
       "Услуга: " + service,
     ].join("\n");
 
-    let telegramOk = false;
-    try {
-      const telegramResponse = await fetch(
-        "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: env.TELEGRAM_CHAT_ID,
-            text,
-          }),
-        }
-      );
-      const telegramResult = await telegramResponse.json();
-      telegramOk = telegramResponse.ok && telegramResult.ok;
-    } catch {
-      telegramOk = false;
+    const chatIds = String(env.TELEGRAM_CHAT_ID || "")
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean);
+
+    let telegramOk = chatIds.length > 0;
+    for (const chatId of chatIds) {
+      try {
+        const telegramResponse = await fetch(
+          "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text,
+            }),
+          }
+        );
+        const telegramResult = await telegramResponse.json();
+        if (!telegramResponse.ok || !telegramResult.ok) telegramOk = false;
+      } catch {
+        telegramOk = false;
+      }
     }
 
     return json({ ok: true, telegram: telegramOk }, 200, origin);
