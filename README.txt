@@ -15,5 +15,6 @@ AVANTIGEO — PREMIUM LANDING
 - assets/hero-poster.jpg — кадр из этого видео;
 - assets/*.jpg — фотографии техники и работ с avantigeo.ru.
 
-Форма отправляет заявку в WhatsApp на номер +7 (929) 129-45-65.
+Форма отправляет заявку в Telegram-бот @avantigeozayavkabot и открывает WhatsApp на номер +7 (929) 129-45-65.
+Токен бота хранится только в Cloudflare Worker, в файлы сайта он не попадает.
 Шрифты Cormorant Garamond и Manrope загружаются из Google Fonts.

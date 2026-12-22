@@ -189,6 +189,7 @@
     .consent{display:flex;align-items:flex-start;gap:10px;margin-top:14px;color:var(--muted);font-size:12px;line-height:1.55}
     .consent input{margin-top:2px;accent-color:var(--gold)}
     .form-message{display:none;margin-top:14px;color:#5d655f;font-size:13px;line-height:1.6}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
     footer{background:#0c1112;color:#fff;padding:36px 0 28px}
     .footer-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -561,7 +562,8 @@
         </div>
         <form class="form reveal delay-1" id="leadForm">
           <h3>Заявка на расчёт</h3>
-          <p>Откроется WhatsApp с готовым сообщением на номер +7 (929) 129-45-65.</p>
+          <p>Заявка сразу приходит в Telegram. WhatsApp откроется с тем же сообщением на номер +7 (929) 129-45-65.</p>
+          <label class="field hp" aria-hidden="true"><span>Компания</span><input name="company" tabindex="-1" autocomplete="off"></label>
           <label class="field"><span>Ваше имя</span><input name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
           <label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></label>
           <label class="field"><span>Услуга</span>
@@ -574,9 +576,9 @@
               <option>Комплекс под ключ</option>
             </select>
           </label>
-          <button class="btn" type="submit">Отправить в WhatsApp</button>
+          <button class="btn" type="submit">Отправить заявку</button>
           <label class="consent"><input type="checkbox" required><span>Согласен на обработку персональных данных и обратную связь.</span></label>
-          <div class="form-message" id="formMessage">Если WhatsApp не открылся, позвоните по номеру +7 (929) 129-45-65.</div>
+          <div class="form-message" id="formMessage">Заявка отправлена. Если WhatsApp не открылся, позвоните по номеру +7 (929) 129-45-65.</div>
         </form>
       </div>
     </section>
@@ -679,17 +681,48 @@
       });
     });
 
-    document.getElementById("leadForm").addEventListener("submit", event => {
+    document.getElementById("leadForm").addEventListener("submit", async event => {
       event.preventDefault();
-      const data = new FormData(event.currentTarget);
+      const form = event.currentTarget;
+      const button = form.querySelector("button[type=submit]");
+      const message = document.getElementById("formMessage");
+      const data = new FormData(form);
+      const payload = {
+        name: data.get("name"),
+        phone: data.get("phone"),
+        service: data.get("service"),
+        company: data.get("company")
+      };
       const text = [
         "Заявка с сайта AvantiGeo",
-        "Имя: " + data.get("name"),
-        "Телефон: " + data.get("phone"),
-        "Услуга: " + data.get("service")
+        "Имя: " + payload.name,
+        "Телефон: " + payload.phone,
+        "Услуга: " + payload.service
       ].join("\n");
-      document.getElementById("formMessage").style.display = "block";
+
+      button.disabled = true;
+      message.style.display = "block";
+      message.textContent = "Отправляем заявку...";
+
+      let telegramOk = false;
+      try {
+        const response = await fetch("https://avantigeo-leads.avantigeo-leads.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        telegramOk = response.ok && result.ok;
+      } catch (error) {
+        telegramOk = false;
+      }
+
       window.open("https://wa.me/79291294565?text=" + encodeURIComponent(text), "_blank", "noopener");
+      message.textContent = telegramOk
+        ? "Заявка отправлена в Telegram. Если WhatsApp не открылся, позвоните по номеру +7 (929) 129-45-65."
+        : "Не удалось отправить заявку в Telegram. Напишите в WhatsApp или позвоните по номеру +7 (929) 129-45-65.";
+      button.disabled = false;
+      if (telegramOk) form.reset();
     });
   </script>
 </body>

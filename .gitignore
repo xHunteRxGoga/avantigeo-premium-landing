@@ -2,3 +2,9 @@
 Thumbs.db
 *.log
 serve.ps1
+.dev.vars
+.wrangler
+node_modules
+worker/.dev.vars
+worker/.wrangler
+worker/node_modules
