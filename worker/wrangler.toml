@@ -1,3 +1,7 @@
 name = "avantigeo-leads"
 main = "src/index.js"
 compatibility_date = "2026-12-22"
+
+[[kv_namespaces]]
+binding = "LEADS"
+id = "c8d0c0e920a6413db70c4f648eff5456"

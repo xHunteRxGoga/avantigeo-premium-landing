@@ -4,6 +4,15 @@ const ALLOWED_ORIGINS = [
   "http://localhost:8765",
 ];
 
+const SERVICES = new Set([
+  "Бурение скважины",
+  "Малогабаритное бурение",
+  "Обустройство скважины",
+  "Водоочистка",
+  "Монтаж септика",
+  "Комплекс под ключ",
+]);
+
 function corsHeaders(origin) {
   const allowOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
@@ -32,9 +41,40 @@ function clean(value, max) {
     .slice(0, max);
 }
 
+function normalizePhone(value) {
+  let digits = String(value || "").replace(/\D/g, "");
+  if (digits.length === 11 && (digits.startsWith("7") || digits.startsWith("8"))) {
+    digits = digits.slice(1);
+  }
+  if (digits.length !== 10) return "";
+  return "+7" + digits;
+}
+
+function isRealPhone(phone) {
+  const digits = phone.replace(/\D/g, "").slice(-10);
+  if (!/^[3489]\d{9}$/.test(digits)) return false;
+  if (/^(\d)\1{9}$/.test(digits)) return false;
+  if (new Set(digits).size < 3) return false;
+  if (digits === "1234567890" || digits === "9876543210" || digits === "0123456789") return false;
+  if (/^(\d)\1{6,}/.test(digits)) return false;
+  return true;
+}
+
+async function readLeads(env) {
+  const listed = await env.LEADS.list({ prefix: "lead:" });
+  const leads = [];
+  for (const key of listed.keys) {
+    const item = await env.LEADS.get(key.name, "json");
+    if (item) leads.push(item);
+  }
+  leads.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  return leads;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
@@ -55,42 +95,63 @@ export default {
       return json({ ok: false, error: "json" }, 400, origin);
     }
 
+    if (url.pathname === "/admin/leads") {
+      const password = clean(body.password, 80);
+      if (!password || password !== env.ADMIN_PASSWORD) {
+        return json({ ok: false, error: "auth" }, 401, origin);
+      }
+      const leads = await readLeads(env);
+      return json({ ok: true, leads }, 200, origin);
+    }
+
     if (clean(body.company, 80)) {
       return json({ ok: true }, 200, origin);
     }
 
     const name = clean(body.name, 80);
-    const phone = clean(body.phone, 40);
+    const phone = normalizePhone(body.phone);
     const service = clean(body.service, 80);
 
-    if (name.length < 2 || phone.replace(/\D/g, "").length < 10) {
+    if (name.length < 2 || !isRealPhone(phone) || !SERVICES.has(service)) {
       return json({ ok: false, error: "fields" }, 400, origin);
     }
+
+    const lead = {
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      name,
+      phone,
+      service,
+    };
+
+    await env.LEADS.put("lead:" + lead.createdAt + ":" + lead.id, JSON.stringify(lead));
 
     const text = [
       "Новая заявка с сайта AvantiGeo",
       "Имя: " + name,
       "Телефон: " + phone,
-      "Услуга: " + (service || "не указана"),
+      "Услуга: " + service,
     ].join("\n");
 
-    const telegramResponse = await fetch(
-      "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: env.TELEGRAM_CHAT_ID,
-          text,
-        }),
-      }
-    );
-
-    const telegramResult = await telegramResponse.json();
-    if (!telegramResponse.ok || !telegramResult.ok) {
-      return json({ ok: false, error: "telegram" }, 502, origin);
+    let telegramOk = false;
+    try {
+      const telegramResponse = await fetch(
+        "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: env.TELEGRAM_CHAT_ID,
+            text,
+          }),
+        }
+      );
+      const telegramResult = await telegramResponse.json();
+      telegramOk = telegramResponse.ok && telegramResult.ok;
+    } catch {
+      telegramOk = false;
     }
 
-    return json({ ok: true }, 200, origin);
+    return json({ ok: true, telegram: telegramOk }, 200, origin);
   },
 };

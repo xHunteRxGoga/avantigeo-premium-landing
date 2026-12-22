@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Заявки AvantiGeo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f3efe8;--ink:#161c1d;--muted:#6d746f;--line:#ddd6cb;--gold:#b8956a;--dark:#101617}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+    .wrap{width:min(980px,calc(100% - 32px));margin:0 auto;padding:48px 0 72px}
+    h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:48px;font-weight:500}
+    p{color:var(--muted);line-height:1.6}
+    form,.panel{margin-top:28px;padding:24px;background:#faf7f2;border:1px solid var(--line)}
+    label{display:block;margin-bottom:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#717873}
+    input{width:100%;height:48px;padding:0 14px;border:1px solid #d9d2c6;background:transparent;font:inherit}
+    button{margin-top:14px;min-height:48px;padding:0 18px;border:0;background:var(--gold);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .error{display:none;margin-top:12px;color:#8a3b32}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .empty{display:none;margin-top:18px}
+    @media(max-width:720px){
+      h1{font-size:38px}
+      table,thead,tbody,tr,th,td{display:block}
+      thead{display:none}
+      tr{padding:12px 0;border-bottom:1px solid var(--line)}
+      td{border:0;padding:4px 0}
+      td:before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Заявки</h1>
+    <p>Здесь видны имя, телефон и услуга. Новые заявки появляются сверху.</p>
+
+    <form id="loginForm">
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Открыть заявки</button>
+      <div class="error" id="loginError">Неверный пароль.</div>
+    </form>
+
+    <div class="panel" id="leadsPanel" hidden>
+      <button type="button" id="refreshBtn">Обновить</button>
+      <p class="empty" id="emptyState">Заявок пока нет.</p>
+      <table id="leadsTable" hidden>
+        <thead>
+          <tr><th>Дата</th><th>Имя</th><th>Телефон</th><th>Услуга</th></tr>
+        </thead>
+        <tbody id="leadsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const API = "https://avantigeo-leads.avantigeo-leads.workers.dev/admin/leads";
+    const loginForm = document.getElementById("loginForm");
+    const leadsPanel = document.getElementById("leadsPanel");
+    const loginError = document.getElementById("loginError");
+    const leadsBody = document.getElementById("leadsBody");
+    const leadsTable = document.getElementById("leadsTable");
+    const emptyState = document.getElementById("emptyState");
+    let password = sessionStorage.getItem("avantigeoAdmin") || "";
+
+    function formatDate(value){
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value || "";
+      return date.toLocaleString("ru-RU");
+    }
+
+    function render(leads){
+      leadsBody.innerHTML = "";
+      emptyState.style.display = leads.length ? "none" : "block";
+      leadsTable.hidden = !leads.length;
+      leads.forEach(lead => {
+        const row = document.createElement("tr");
+        [["Дата", formatDate(lead.createdAt)], ["Имя", lead.name], ["Телефон", lead.phone], ["Услуга", lead.service]].forEach(([label, value]) => {
+          const cell = document.createElement("td");
+          cell.dataset.label = label;
+          cell.textContent = value || "";
+          row.appendChild(cell);
+        });
+        leadsBody.appendChild(row);
+      });
+    }
+
+    async function loadLeads(){
+      loginError.style.display = "none";
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        sessionStorage.removeItem("avantigeoAdmin");
+        password = "";
+        leadsPanel.hidden = true;
+        loginForm.hidden = false;
+        loginError.style.display = "block";
+        return;
+      }
+      loginForm.hidden = true;
+      leadsPanel.hidden = false;
+      render(result.leads || []);
+    }
+
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      password = document.getElementById("password").value;
+      sessionStorage.setItem("avantigeoAdmin", password);
+      await loadLeads();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadLeads);
+    if (password) loadLeads();
+  </script>
+</body>
+</html>
